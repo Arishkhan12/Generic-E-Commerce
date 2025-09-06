@@ -79,6 +79,7 @@ const Hero: React.FC = () => {
           </Col>
         </Row>
       </Container>
+      
             {/* Customize Button - Fixed Position */}
       <div 
         className="position-fixed d-flex align-items-center" 
