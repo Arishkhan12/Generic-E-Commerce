@@ -2,9 +2,12 @@ import React from 'react';
 import { Navbar, Nav, Container } from 'react-bootstrap';
 import { FaFacebookF, FaInstagram, FaYoutube, FaTwitter, FaShoppingCart } from 'react-icons/fa';
 import { useCart } from '../context/CartContext';
+import { Link, useLocation } from 'react-router-dom';
+
 
 const Header: React.FC = () => {
   const { getCartItemsCount } = useCart();
+  const location = useLocation();
   
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -42,13 +45,10 @@ const Header: React.FC = () => {
             {/* Navigation Links */}
             <Nav className="d-flex flex-row me-3">
               <Nav.Link 
-                href="#" 
+                as={Link}
+                to="/"
                 className="text-white mx-2 fw-medium" 
                 style={{ fontSize: '16px', padding: '8px 16px', cursor: 'pointer' }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('home');
-                }}
               >
                 Home
               </Nav.Link>
@@ -75,13 +75,10 @@ const Header: React.FC = () => {
                 About
               </Nav.Link>
               <Nav.Link 
-                href="#" 
-                className="text-white mx-2 fw-medium" 
+                as={Link}
+                to="/contact"
+                className={`mx-2 fw-medium ${location.pathname === '/contact' ? 'text-white' : 'text-white'}`}
                 style={{ fontSize: '16px', padding: '8px 16px', cursor: 'pointer' }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('contact');
-                }}
               >
                 Contact
               </Nav.Link>
@@ -125,13 +122,10 @@ const Header: React.FC = () => {
           <div className="d-lg-none bg-white rounded mt-3" style={{ padding: '20px 0' }}>
             <Nav className="w-100 text-center">
               <Nav.Link 
-                href="#" 
+                as={Link}
+                to="/"
                 className="text-dark fw-medium" 
                 style={{ fontSize: '16px', padding: '12px 0', cursor: 'pointer' }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('home');
-                }}
               >
                 Home
               </Nav.Link>
@@ -158,13 +152,10 @@ const Header: React.FC = () => {
                 About
               </Nav.Link>
               <Nav.Link 
-                href="#" 
+                as={Link}
+                to="/contact"
                 className="text-dark fw-medium" 
                 style={{ fontSize: '16px', padding: '12px 0', cursor: 'pointer' }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('contact');
-                }}
               >
                 Contact
               </Nav.Link>
